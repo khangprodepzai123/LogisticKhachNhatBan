@@ -10,6 +10,7 @@
 | **Module** | Theo dõi đơn hàng (Shipment / Journey Tracking) |
 | **Công cụ** | Google Antigravity |
 | **Công nghệ** | Java 17, Spring Boot 3.4.2, Thymeleaf, Maven 3.9.9, HTML5 / CSS3 |
+| **GitHub** | [https://github.com/khangprodepzai123/LogisticKhachNhatBan](https://github.com/khangprodepzai123/LogisticKhachNhatBan) |
 
 ---
 
@@ -66,6 +67,10 @@ Dự án xây dựng website cho một doanh nghiệp logistics tại Nhật B�
 Yêu cầu môi trường: **JDK 17+** và **Maven 3.9+**.
 
 ```bash
+# Clone dự án từ GitHub
+git clone https://github.com/khangprodepzai123/LogisticKhachNhatBan.git
+cd LogisticKhachNhatBan
+
 # Chạy kiểm thử
 mvn test
 
