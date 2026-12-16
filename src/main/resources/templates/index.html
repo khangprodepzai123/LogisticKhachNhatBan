@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('株式会社いちご物流 | 一期一会の心で、日本の物流をつなぐ')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header('home')}"></header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-badge">創業2004年 / 全国18拠点ネットワーク</span>
+                <h1 class="hero-title">
+                    一期一会の心で、<br>
+                    日本の物流をつなぐ。
+                </h1>
+                <p class="hero-lead">
+                    株式会社いちご物流は、首都圏・関西・中部・九州を結ぶ幹線輸送から、
+                    3温度帯コールドチェーン、3PL倉庫管理までを一貫して担う総合物流企業です。
+                    安全・確実・環境にやさしい輸送品質で、お客様のビジネスを支えます。
+                </p>
+                <div class="hero-actions">
+                    <a th:href="@{/about}" class="btn btn-primary">会社概要を見る</a>
+                    <a th:href="@{/history}" class="btn btn-outline-light">沿革（あゆみ）を見る</a>
+                </div>
+            </div>
+
+            <aside class="hero-card">
+                <div class="hero-card-label">OUR MISSION</div>
+                <h2 class="hero-card-heading">一つひとつの荷物を、大切なご縁として。</h2>
+                <p class="hero-card-text">
+                    社名「いちご」には、茶道の言葉「一期一会」に由来する思いが込められています。
+                    お客様からお預かりするすべての貨物に誠実に向き合い、確かな技術と人の温もりで
+                    日本の暮らしと産業の明日を運び続けます。
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Key Metrics -->
+    <section th:replace="~{fragments/layout :: metricsStrip(${metrics}, '主要実績')}"></section>
+
+    <!-- Philosophy & CEO Greeting -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">PHILOSOPHY &amp; MESSAGE</div>
+                <h2 class="section-title">企業理念・代表挨拶</h2>
+                <p class="section-subtitle">
+                    創業以来変わらない私たちの価値観と、持続可能な物流の未来に向けたメッセージです。
+                </p>
+            </div>
+
+            <div class="philosophy-grid">
+                <article class="card card-accent">
+                    <h3 class="card-title">企業理念：三つの約束</h3>
+                    <div class="quote-box">
+                        「安全第一・品質徹底・地域共生」
+                    </div>
+                    <p>
+                        私たちは単なるモノの移動ではなく、お届け先様の「信頼」と「笑顔」をつなぐ役割を担っています。
+                        徹底した安全教育とデジタル運行管理により事故ゼロを目指し、
+                        EV車両や太陽光発電倉庫の導入を通じて次世代へ美しい環境を引き継ぎます。
+                    </p>
+                </article>
+
+                <article class="card card-navy">
+                    <h3 class="card-title">代表取締役ご挨拶</h3>
+                    <p>
+                        2004年にトラック5台でスタートした当社は、多くのお取引先様と地域の皆様に支えられ、
+                        全国18拠点を有する総合物流企業へと成長いたしました。
+                    </p>
+                    <p>
+                        物流の2024年問題をはじめ業界を取り巻く環境が大きく変化する中、
+                        私たちはドライバーの働きやすさと輸送品質の両立を追求し、
+                        これからも「任せて安心」と選ばれ続けるパートナーであり続けます。
+                    </p>
+                    <div class="signature">
+                        株式会社いちご物流 代表取締役 高橋 誠一郎
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services -->
+    <section id="services" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">SERVICES</div>
+                <h2 class="section-title">事業内容</h2>
+                <p class="section-subtitle">
+                    輸送・保管・流通加工をシームレスに連携し、多様な業界のニーズにお応えします。
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card" th:each="service : ${services}">
+                    <div class="service-header">
+                        <span class="service-code" th:text="${service.code}">01</span>
+                        <div>
+                            <div class="service-sub" th:text="${service.subtitle}">TRUNK LINE</div>
+                            <h3 class="service-title" th:text="${service.title}">幹線輸送</h3>
+                        </div>
+                    </div>
+                    <p class="service-desc" th:text="${service.description}">説明文</p>
+                    <ul class="service-list">
+                        <li th:each="item : ${service.highlights}" th:text="${item}">特徴</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Preview -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">HISTORY</div>
+                <h2 class="section-title">沿革（近年の主なあゆみ）</h2>
+                <p class="section-subtitle">
+                    2004年の創業から現在までの、株式会社いちご物流の歩みをご紹介します。
+                </p>
+            </div>
+
+            <div th:replace="~{fragments/layout :: timelineList(${recentMilestones})}"></div>
+
+            <div class="section-footer-cta">
+                <a th:href="@{/history}" class="btn btn-outline-dark">創業からの全沿革を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Overview Table -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">COMPANY PROFILE</div>
+                <h2 class="section-title">会社概要</h2>
+            </div>
+
+            <table th:replace="~{fragments/layout :: profileTable(${overviewItems})}"></table>
+        </div>
+    </section>
+
+    <!-- Major Hubs -->
+    <section id="offices" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-eyebrow">NETWORK</div>
+                <h2 class="section-title">主要拠点案内</h2>
+                <p class="section-subtitle">
+                    東名阪・九州を結ぶ自社ハブセンターを中心に、全国18拠点で迅速な輸配送を実現しています。
+                </p>
+            </div>
+
+            <div th:replace="~{fragments/layout :: officesGrid(${offices})}"></div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

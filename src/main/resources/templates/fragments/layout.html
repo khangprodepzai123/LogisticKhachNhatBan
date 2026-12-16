@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">株式会社いちご物流 | ICHIGO LOGISTICS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header th:fragment="header(activePage)" class="site-header">
+    <div class="container header-inner">
+        <a th:href="@{/}" class="brand">
+            <img th:src="@{/images/logo.svg}" alt="ICHIGO LOGISTICS Logo" class="brand-logo">
+            <span class="brand-text">
+                <span class="brand-name-ja">株式会社いちご物流</span>
+                <span class="brand-name-en">ICHIGO LOGISTICS Co., Ltd.</span>
+            </span>
+        </a>
+
+        <button type="button" class="nav-toggle" aria-label="メニューを開く"
+                onclick="document.getElementById('main-nav').classList.toggle('is-open')">
+            メニュー
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="メインナビゲーション">
+            <a th:href="@{/}" class="nav-link" th:classappend="${activePage == 'home'} ? ' is-active'">ホーム</a>
+            <a th:href="@{/about}" class="nav-link" th:classappend="${activePage == 'about'} ? ' is-active'">会社概要</a>
+            <a th:href="@{/history}" class="nav-link" th:classappend="${activePage == 'history'} ? ' is-active'">沿革</a>
+            <a th:href="@{/#services}" class="nav-link">事業内容</a>
+            <a th:href="@{/#offices}" class="nav-link">拠点案内</a>
+        </nav>
+    </div>
+</header>
+
+<section th:fragment="metricsStrip(metrics, ariaLabel)" class="metrics-strip" th:attr="aria-label=${ariaLabel}">
+    <div class="container metrics-grid">
+        <div class="metric-item" th:each="metric : ${metrics}">
+            <div class="metric-number">
+                <span class="metric-value" th:text="${metric.value}">2004</span>
+                <span class="metric-unit" th:text="${metric.unit}">年創業</span>
+            </div>
+            <div class="metric-label" th:text="${metric.label}">実績</div>
+        </div>
+    </div>
+</section>
+
+<div th:fragment="timelineList(milestones)" class="timeline">
+    <article class="timeline-item" th:each="milestone : ${milestones}">
+        <span class="timeline-date" th:text="${milestone.year + '年 ' + milestone.month}">2004年 4月</span>
+        <h3 class="timeline-title" th:text="${milestone.title}">タイトル</h3>
+        <p class="timeline-desc" th:text="${milestone.description}">詳細</p>
+    </article>
+</div>
+
+<table th:fragment="profileTable(overviewItems)" class="profile-table">
+    <tbody>
+    <tr th:each="item : ${overviewItems}">
+        <th scope="row" th:text="${item.label}">商号</th>
+        <td th:text="${item.value}">株式会社いちご物流</td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:fragment="officesGrid(offices)" class="offices-grid">
+    <article class="office-card" th:each="office : ${offices}">
+        <span class="office-role" th:text="${office.role}">本社</span>
+        <h3 class="office-name" th:text="${office.name}">東京本社</h3>
+        <div class="office-meta">
+            <div th:text="${office.postalCode + ' ' + office.address}">住所</div>
+            <div th:text="${'TEL: ' + office.phone}">電話番号</div>
+            <div th:text="${'受付時間: ' + office.hours}">営業時間</div>
+        </div>
+    </article>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-company">株式会社いちご物流（ICHIGO LOGISTICS Co., Ltd.）</div>
+                <p class="footer-address">
+                    〒140-0002 東京都品川区東品川2-4-12 いちご品川ロジスティクスビル<br>
+                    TEL: 03-5555-0140（代表）
+                </p>
+            </div>
+            <div class="footer-links">
+                <a th:href="@{/}">ホーム</a>
+                <a th:href="@{/about}">会社概要・企業理念</a>
+                <a th:href="@{/history}">沿革</a>
+                <a th:href="@{/#services}">事業内容</a>
+                <a th:href="@{/#offices}">拠点案内</a>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; 2026 ICHIGO LOGISTICS Co., Ltd. All Rights Reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
