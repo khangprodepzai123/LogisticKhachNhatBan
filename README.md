@@ -49,16 +49,16 @@ Dự án xây dựng website cho một doanh nghiệp logistics tại Nhật B�
 ## 3. Hình ảnh website
 
 ### Trang chủ — Phần đầu (Hero & Chỉ số nổi bật)
-![Trang chủ Ichigo Logistics - Hero](docs/images/home-hero.png)
+![Trang chủ Ichigo Logistics - Hero](Evidence/home-hero.png)
 
 ### Trang chủ — Toàn trang
-![Trang chủ Ichigo Logistics - Toàn trang](docs/images/home-full.png)
+![Trang chủ Ichigo Logistics - Toàn trang](Evidence/home-full.png)
 
 ### Trang Giới thiệu & Mạng lưới chi nhánh (`/about`)
-![Trang giới thiệu công ty Ichigo Logistics](docs/images/about.png)
+![Trang giới thiệu công ty Ichigo Logistics](Evidence/about.png)
 
 ### Trang Lịch sử phát triển (`/history`)
-![Trang lịch sử phát triển Ichigo Logistics](docs/images/history.png)
+![Trang lịch sử phát triển Ichigo Logistics](Evidence/history.png)
 
 ---
 
