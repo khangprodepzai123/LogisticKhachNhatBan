@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('配送状況追跡 | 株式会社いちご物流')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header('tracking')}"></header>
+
+<main>
+    <section class="page-banner">
+        <div class="container">
+            <div class="page-banner-eyebrow">SHIPMENT TRACKING</div>
+            <h1 class="page-banner-title">お荷物・配送状況の追跡</h1>
+            <p class="page-banner-desc">
+                追跡番号を入力すると、現在の配送状況とこれまでの経過履歴をご確認いただけます。
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <!-- Search Form -->
+            <div class="card tracking-search-card">
+                <form th:action="@{/tracking}" method="get" class="tracking-form">
+                    <label for="tracking-number" class="tracking-label">追跡番号</label>
+                    <div class="tracking-input-row">
+                        <input id="tracking-number"
+                               name="number"
+                               type="text"
+                               class="tracking-input"
+                               placeholder="例: ICH-2026-0001"
+                               th:value="${query}"
+                               autocomplete="off">
+                        <button type="submit" class="btn btn-primary tracking-submit">追跡する</button>
+                    </div>
+                </form>
+
+                <div class="sample-numbers">
+                    <span class="sample-label">サンプル番号:</span>
+                    <a th:each="num : ${sampleNumbers}"
+                       th:href="@{/tracking(number=${num})}"
+                       th:text="${num}"
+                       class="sample-chip">ICH-2026-0001</a>
+                </div>
+            </div>
+
+            <!-- Not Found Alert -->
+            <div th:if="${notFound}" class="tracking-alert" role="alert">
+                該当するお荷物が見つかりませんでした（入力値: <strong th:text="${query}"></strong>）。
+                追跡番号をご確認のうえ、もう一度お試しください。
+            </div>
+
+            <!-- Tracking Result -->
+            <div th:if="${shipment != null}" class="tracking-result">
+                <div class="card card-accent tracking-summary">
+                    <div class="tracking-summary-head">
+                        <div>
+                            <div class="section-eyebrow">TRACKING NUMBER</div>
+                            <h2 class="tracking-number-heading" th:text="${shipment.trackingNumber}">ICH-2026-0001</h2>
+                        </div>
+                        <span class="status-badge" th:text="${shipment.currentStatus}">配達完了</span>
+                    </div>
+
+                    <div class="tracking-meta-grid">
+                        <div class="tracking-meta-item">
+                            <div class="tracking-meta-label">発送元</div>
+                            <div class="tracking-meta-value" th:text="${shipment.origin}">東京都</div>
+                        </div>
+                        <div class="tracking-meta-item">
+                            <div class="tracking-meta-label">お届け先</div>
+                            <div class="tracking-meta-value" th:text="${shipment.destination}">大阪府</div>
+                        </div>
+                        <div class="tracking-meta-item">
+                            <div class="tracking-meta-label">お届け予定日時</div>
+                            <div class="tracking-meta-value" th:text="${shipment.estimatedDelivery}">2026-12-20 14:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tracking-history-block">
+                    <div class="section-header">
+                        <div class="section-eyebrow">DELIVERY TIMELINE</div>
+                        <h3 class="section-title">配送履歴</h3>
+                    </div>
+
+                    <div class="timeline">
+                        <article class="timeline-item" th:each="event : ${shipment.events}">
+                            <span class="timeline-date" th:text="${event.timestamp + ' / ' + event.location}">日時・拠点</span>
+                            <h4 class="timeline-title" th:text="${event.status}">集荷済み</h4>
+                            <p class="timeline-desc" th:text="${event.note}">詳細メモ</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

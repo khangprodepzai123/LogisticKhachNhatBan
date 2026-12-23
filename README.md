@@ -46,7 +46,34 @@ Dự án xây dựng website cho một doanh nghiệp logistics tại Nhật B�
 
 ---
 
-## 3. Hình ảnh website
+## 3. Báo cáo & Tài liệu Tuần 2 (`BaiTuan2/`)
+
+Trong tuần 2, dự án đã triển khai phiên bản đơn giản của **Module Theo dõi đơn hàng (`/tracking`)** (dữ liệu mẫu trong bộ nhớ, kèm kiểm thử `TrackingControllerTest` — tổng `mvn test`: **6/6 pass**) và tổng hợp thành 4 tài liệu trong thư mục [`BaiTuan2/`](BaiTuan2/):
+
+### 3.1. Các file / class / hàm đã thêm cho Module Theo dõi đơn hàng (`/tracking`)
+
+| File / Class | Hàm / Thành phần chính | Chức năng ngắn gọn |
+| :--- | :--- | :--- |
+| [`TrackingEvent.java`](src/main/java/com/ichigo/logistics/model/TrackingEvent.java) | `getTimestamp()`, `getLocation()`, `getStatus()`, `getNote()` | Model lưu 1 mốc hành trình vận chuyển. |
+| [`Shipment.java`](src/main/java/com/ichigo/logistics/model/Shipment.java) | `getTrackingNumber()`, `getCurrentStatus()`, `getOrigin()`, `getDestination()`, `getEstimatedDelivery()`, `getEvents()` | Model lưu thông tin đơn hàng và danh sách lịch sử giao nhận. |
+| [`TrackingService.java`](src/main/java/com/ichigo/logistics/service/TrackingService.java) | `findByTrackingNumber()`, `getSampleTrackingNumbers()` | Quản lý 3 đơn hàng mẫu (`ICH-2026-0001`–`0003`) trong `LinkedHashMap`, tra cứu không phân biệt hoa/thường và chặn `null`/rỗng. |
+| [`TrackingController.java`](src/main/java/com/ichigo/logistics/controller/TrackingController.java) | `tracking()` (`GET /tracking?number=...`) | Nhận mã vận đơn, chuẩn hóa `trim()`, gắn `shipment` hoặc `notFound = true` vào `Model`. |
+| [`tracking.html`](src/main/resources/templates/tracking.html) | Form `GET /tracking`, chip mã mẫu, `timeline` | Giao diện tra cứu tiếng Nhật, hiển thị tóm tắt đơn, lịch sử và thông báo không tìm thấy. |
+| [`layout.html`](src/main/resources/templates/fragments/layout.html) & [`style.css`](src/main/resources/static/css/style.css) | Link menu `配送状況追跡`, CSS `.tracking-*` | Bổ sung điều hướng `/tracking` trên header/footer và style giao diện tra cứu. |
+| [`TrackingControllerTest.java`](src/test/java/com/ichigo/logistics/TrackingControllerTest.java) | 3 test `MockMvc` | Kiểm thử mở trang `/tracking`, tra cứu chữ thường và trường hợp không tìm thấy mã. |
+
+### 3.2. Tài liệu báo cáo Tuần 2 (`BaiTuan2/`)
+
+| STT | File | Nội dung chính |
+| :--- | :--- | :--- |
+| 1 | [`Bai1_Tuan2.docx`](BaiTuan2/Bai1_Tuan2.docx) | **Bài bắt buộc 1 — Bộ 5 Prompt mẫu:** Thiết kế bộ 5 prompt chuẩn áp dụng cho module Theo dõi đơn hàng (`/tracking`) gồm lập bản đồ chức năng, đào sâu đoạn luồng, kiểm tra nhánh lỗi, kiểm chứng nhận định và vẽ sơ đồ kèm dẫn chứng code. |
+| 2 | [`Bai2_Tuan2.docx`](BaiTuan2/Bai2_Tuan2.docx) | **Bài bắt buộc 2 — Sơ đồ luồng & đối chiếu code:** Minh chứng sơ đồ luồng của module Theo dõi đơn hàng kèm bảng đối chiếu từng bước với file/dòng code thật, kết quả Unit Test và trạng thái kiểm chứng. |
+| 3 | [`Bai3morong_Tuan2.docx`](BaiTuan2/Bai3morong_tuan2.docx) | **Bài mở rộng 3 — Cải tiến một prompt tệ:** So sánh trực tiếp nguyên văn giữa prompt *Trước* (prompt tệ) và *Sau* (prompt đã cải tiến) cùng kết quả thực tế quan sát được và phân tích các thay đổi. |
+| 4 | [`BaiThuchanh_tuan2.docx`](BaiTuan2/BaiThuchanh_tuan2.docx) | **Bài thực hành (Bài 4) — So sánh chất lượng prompt & đọc hiểu code bằng AI:** So sánh 3 cấp prompt (*Tệ – Khá – Tốt*), hỏi sâu nhiều lượt, kiểm tra giả định/nhận định và đối chiếu mã nguồn cho module `/tracking`. |
+
+---
+
+## 4. Hình ảnh website
 
 ### Trang chủ — Phần đầu (Hero & Chỉ số nổi bật)
 ![Trang chủ Ichigo Logistics - Hero](Evidence/home-hero.png)
@@ -62,7 +89,7 @@ Dự án xây dựng website cho một doanh nghiệp logistics tại Nhật B�
 
 ---
 
-## 4. Hướng dẫn chạy dự án cục bộ
+## 5. Hướng dẫn chạy dự án cục bộ
 
 Yêu cầu môi trường: **JDK 17+** và **Maven 3.9+**.
 
